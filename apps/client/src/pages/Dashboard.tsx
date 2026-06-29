@@ -139,9 +139,9 @@ export function Dashboard() {
       <section className="panel span-12 project-brief">
         <div className="brief-main">
           <div className="brief-tags">
-            <span>Month 1</span>
+            <span>Month 2</span>
             <span>Web Development</span>
-            <span>1-Month Project</span>
+            <span>2-Month Project</span>
           </div>
           <div className="section-heading tight">
             <div>
@@ -151,7 +151,7 @@ export function Dashboard() {
               </span>
               <h2>IntellMeet AI-Powered Enterprise Meeting & Collaboration Platform</h2>
             </div>
-            <strong className="date-window">6 Jun 2026 - 6 Jul 2026</strong>
+            <strong className="date-window">6 May 2026 - 6 Jul 2026</strong>
           </div>
           <p>
             Portal brief: build an AI-powered enterprise meeting and collaboration platform for
