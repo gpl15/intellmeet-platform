@@ -1,0 +1,23 @@
+{
+  "name": "intellmeet-platform",
+  "version": "1.0.0",
+  "private": true,
+  "description": "IntellMeet - AI-powered enterprise meeting and collaboration platform",
+  "workspaces": [
+    "apps/client",
+    "apps/server"
+  ],
+  "scripts": {
+    "dev": "concurrently -n server,client -c cyan,green \"npm run dev -w apps/server\" \"npm run dev -w apps/client\"",
+    "dev:server": "npm run dev -w apps/server",
+    "dev:client": "npm run dev -w apps/client",
+    "build": "npm run build -w apps/server && npm run build -w apps/client",
+    "typecheck": "npm run typecheck -w apps/server && npm run typecheck -w apps/client",
+    "lint": "npm run lint -w apps/client",
+    "seed": "npm run seed -w apps/server"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1",
+    "typescript": "^5.9.2"
+  }
+}

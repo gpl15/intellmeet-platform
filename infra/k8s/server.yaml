@@ -1,0 +1,44 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intellmeet-api
+  namespace: intellmeet
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: intellmeet-api
+  template:
+    metadata:
+      labels:
+        app: intellmeet-api
+    spec:
+      containers:
+        - name: api
+          image: intellmeet-api:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 5001
+          envFrom:
+            - configMapRef:
+                name: intellmeet-config
+            - secretRef:
+                name: intellmeet-secrets
+          readinessProbe:
+            httpGet:
+              path: /health
+              port: 5001
+            initialDelaySeconds: 10
+            periodSeconds: 10
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: intellmeet-api
+  namespace: intellmeet
+spec:
+  selector:
+    app: intellmeet-api
+  ports:
+    - port: 5001
+      targetPort: 5001

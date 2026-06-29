@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: intellmeet-client
+  namespace: intellmeet
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: intellmeet-client
+  template:
+    metadata:
+      labels:
+        app: intellmeet-client
+    spec:
+      containers:
+        - name: client
+          image: intellmeet-client:latest
+          imagePullPolicy: IfNotPresent
+          ports:
+            - containerPort: 80
+---
+apiVersion: v1
+kind: Service
+metadata:
+  name: intellmeet-client
+  namespace: intellmeet
+spec:
+  selector:
+    app: intellmeet-client
+  ports:
+    - port: 80
+      targetPort: 80

@@ -1,0 +1,45 @@
+services:
+  mongo:
+    image: mongo:7
+    container_name: intellmeet-mongo
+    restart: unless-stopped
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongo-data:/data/db
+
+  server:
+    build:
+      context: .
+      dockerfile: apps/server/Dockerfile
+    container_name: intellmeet-api
+    restart: unless-stopped
+    depends_on:
+      - mongo
+    environment:
+      NODE_ENV: production
+      PORT: 5001
+      CLIENT_URL: http://localhost:5173
+      MONGODB_URI: mongodb://mongo:27017/intellmeet
+      JWT_ACCESS_SECRET: change-me-access-secret
+      JWT_REFRESH_SECRET: change-me-refresh-secret
+      OPENAI_API_KEY: ${OPENAI_API_KEY:-}
+    ports:
+      - "5001:5001"
+
+  client:
+    build:
+      context: .
+      dockerfile: apps/client/Dockerfile
+      args:
+        VITE_API_URL: http://localhost:5001/api
+        VITE_SOCKET_URL: http://localhost:5001
+    container_name: intellmeet-client
+    restart: unless-stopped
+    depends_on:
+      - server
+    ports:
+      - "5173:80"
+
+volumes:
+  mongo-data:
